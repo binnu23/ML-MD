@@ -1,3 +1,4 @@
+
 # predict.py
 
 import joblib
@@ -59,13 +60,3 @@ if __name__=="__main__":
     print("/nPrediction Probabilities:")
     print("Malignant:" , output["probabilities"]["maignant"])
     print("Benign:" , output["probabilities"]["benign"])
-
-
-
-
-
-
-
-
-
-
