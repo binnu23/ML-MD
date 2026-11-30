@@ -20,6 +20,8 @@ def model():
 
    assert os.path.exists(MODEL_PATH),"Model file not found!"
 
+   return joblib.load(MODEL_PATH)
+
 
 # FIXTURE 2: Prepare sample input data
 @pytest.fixture
