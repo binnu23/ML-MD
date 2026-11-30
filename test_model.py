@@ -1,4 +1,4 @@
-
+%%writefile test_model.py
 #testmodel.py
 
 import os
@@ -37,7 +37,7 @@ def sample_data():
     return X.iloc[:5]
 
 
-# TEST 1: Check whether model loads successfully 
+# TEST 1: Check whether model loads successfully
 def test_model_loads(model):
 
     assert model is not None
@@ -73,14 +73,14 @@ def test_prediction_probabilities(model, sample_data):
     probabilities = model.predict_proba(sample_data)
 
     assert probabilities.shape == (5,2)
-  
+
     assert np.all(probabilities >= 0)
 
     assert np.all(probabilities <= 1)
 
     assert np.allclose(probabilities.sum(axis=1), 1)
 
- 
+
 #TEST 6: Check pipeline structure
 def test_model_pipeline(model):
 
@@ -115,8 +115,3 @@ def test_make_prediction_probabilities(model, sample_data):
     assert 0 <= probabilities["malignant"] <= 1
 
     assert 0 <= probabilities["benign"] <= 1
-
-
-
-
-
