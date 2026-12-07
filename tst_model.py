@@ -1,5 +1,5 @@
-%%writefile test_model.py
-#testmodel.py
+
+# test_model.py
 
 import os
 import joblib
@@ -14,24 +14,24 @@ from predict import make_prediction
 MODEL_PATH = "best_model.joblib"
 
 
-#FIXTURE 1:Load the trained model
+# FIXTURE 1: Load the trained model
 @pytest.fixture
 def model():
 
-   assert os.path.exists(MODEL_PATH),"Model file not found!"
+    assert os.path.exists(MODEL_PATH), "Model file not found!"
 
-   return joblib.load(MODEL_PATH)
+    return joblib.load(MODEL_PATH)
 
 
 # FIXTURE 2: Prepare sample input data
 @pytest.fixture
 def sample_data():
 
-    data=load_breast_cancer()
+    data = load_breast_cancer()
 
     X = pd.DataFrame(
-      data.data,
-      columns=data.feature_names
+        data.data,
+        columns=data.feature_names
     )
 
     return X.iloc[:5]
@@ -43,15 +43,15 @@ def test_model_loads(model):
     assert model is not None
 
 
-# TEST 2 : Check whether model generates predictions
-def test_model_prediction(model,sample_data):
+# TEST 2: Check whether model generates predictions
+def test_model_prediction(model, sample_data):
 
     predictions = model.predict(sample_data)
 
     assert predictions is not None
 
 
-#TEST 3: Check prediction dimensions
+# TEST 3: Check prediction dimensions
 def test_prediction_shape(model, sample_data):
 
     predictions = model.predict(sample_data)
@@ -59,20 +59,20 @@ def test_prediction_shape(model, sample_data):
     assert len(predictions) == len(sample_data)
 
 
-#TEST 4 : Check valid prediction labels
+# TEST 4: Check valid prediction labels
 def test_prediction_values(model, sample_data):
 
     predictions = model.predict(sample_data)
 
-    assert set(predictions).issubset({0,1})
+    assert set(predictions).issubset({0, 1})
 
 
-#TEST 5 : Check prediction probabilities
+# TEST 5: Check prediction probabilities
 def test_prediction_probabilities(model, sample_data):
 
     probabilities = model.predict_proba(sample_data)
 
-    assert probabilities.shape == (5,2)
+    assert probabilities.shape == (5, 2)
 
     assert np.all(probabilities >= 0)
 
@@ -81,7 +81,7 @@ def test_prediction_probabilities(model, sample_data):
     assert np.allclose(probabilities.sum(axis=1), 1)
 
 
-#TEST 6: Check pipeline structure
+# TEST 6: Check pipeline structure
 def test_model_pipeline(model):
 
     assert hasattr(model, "named_steps")
@@ -91,17 +91,17 @@ def test_model_pipeline(model):
     assert "model" in model.named_steps
 
 
-#TEST 7: Check reusable prediction function
+# TEST 7: Check reusable prediction function
 def test_make_prediction(model, sample_data):
 
     output = make_prediction(model, sample_data)
 
     assert "prediction" in output
 
-    assert output["prediction"] in {"Malignant","Benign"}
+    assert output["prediction"] in {"Malignant", "Benign"}
 
 
-#TEST 8: Check probabilities returned by prediction function
+# TEST 8: Check probabilities returned by prediction function
 def test_make_prediction_probabilities(model, sample_data):
 
     output = make_prediction(model, sample_data)
