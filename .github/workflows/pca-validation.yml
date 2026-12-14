@@ -9,7 +9,7 @@ on:
     branches: ["main"]
 
 jobs:
-  train-model:
+  pca-validation:
     runs-on: ubuntu-latest
 
     steps:
@@ -22,11 +22,8 @@ jobs:
           pwd
           echo "Files in repository root:"
           ls -la
-          echo "Searching for test_model.py:"
-          find . -name "test_model.py"
-
-      - name: Checkout Repository Code
-        uses: actions/checkout@v4
+          echo "Searching for pca_validation.py:"
+          find . -name "pca_validation.py
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -36,19 +33,24 @@ jobs:
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pandas numpy scikit-learn joblib pytest
+          python -m pip install pandas numpy scikit-learn 
 
-      - name: Execute Model Training
-        run: python train.py
+      - name: Check Input Dataset 
+        run: |
+          echo "Checking input_data.csv"
+          test -f input_data.csv
 
-      - name: Execute Model Tests
-        run: pytest -v test_model.py
+      - name: Execute PCA Validation program
+        run: python pca_validation.py
 
-      - name: Execute Model Inference
-        run: python predict.py
+      - name: Verify Output Dataset
+        run: |
+          echo "Checking generated PCA output"
+          test -f pca_output.csv
+          echo "PCA output generated successfully!"
 
-      - name: Upload Trained Model
+      - name: Upload PCA Output
         uses: actions/upload-artifact@v4
         with:
-          name: trained-ml-model
-          path: best_model.joblib
+          name: pca-validation-output
+          path: pca_output.csv
